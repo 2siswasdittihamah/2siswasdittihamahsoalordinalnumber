@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kuiz Ordinal Number Arab–Inggris</title>
+
+<style>
+    body {
+        font-family: 'Comic Sans MS', sans-serif;
+        background: linear-gradient(#ffcf8f, #ff9b50);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+
+
+    /* Background video fullscreen */
+#bgVideo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    object-fit: cover;
+}
+
+    /* Logo */
+    #logo {
+        width: 130px;
+        margin-top: 20px;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .container {
+        background: white;
+        width: 90%;
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        animation: fadeIn 0.8s;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0;}
+        to {opacity:1;}
+    }
+
+    button {
+        width: 90%;
+        margin: 10px 0;
+        padding: 12px;
+        border: none;
+        background: #ff7b00;
+        color: white;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff5600;
+        transform: scale(1.05);
+    }
+
+    /* Progress bar */
+    #progress {
+        width: 90%;
+        margin: 10px auto;
+        height: 18px;
+        border-radius: 10px;
+        background: #ddd;
+    }
+
+    #progress-bar {
+        width: 0%;
+        height: 18px;
+        background: #ff5500;
+        border-radius: 10px;
+        transition: width 0.4s;
+    }
+</style>
+
+</head>
+<body>
+<!-- Background Video Laut -->
+<video autoplay muted loop id="bgVideo">
+    <source src="laut.mp4" type="video/mp4">
+</video>
+<!-- LOGO -->
+<img id="logo" src="LOGO SDIT 2023.png" alt="Logo">
+
+<!-- BACKSOUND -->
+<audio id="bgm" autoplay loop>
+   <source src="1. MARS TIHAMAH.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Suara benar/salah -->
+<audio id="correctSound">
+    <source src="correct.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="wrongSound">
+    <source src="wrong.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="container">
+    <h2 id="number">Soal</h2>
+    <h2 id="question">Memuat soal...</h2>
+
+    <div id="progress">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div id="options"></div>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+const questions = [
+    {question: "Apa bahasa Inggris dari الأَوَّلُ ?", options:["First","Second","Third"], correct:"First"},
+    {question: "Apa bahasa Inggris dari الثَّانِي ؟", options:["Fifth","Second","Tenth"], correct:"Second"},
+    {question: "Apa bahasa Inggris dari الثَّالِثُ ؟", options:["Fourth","Third","First"], correct:"Third"},
+    {question: "Apa bahasa Inggris dari الرَّابِعُ ؟", options:["Fourth","Ninth","Second"], correct:"Fourth"},
+    {question: "Apa bahasa Inggris dari الخَامِسُ ؟", options:["Fifth","Sixth","Eleventh"], correct:"Fifth"},
+    
+    {question: "Apa bahasa Arab dari 'First'?", options:["الأَوَّلُ","الثَّالِثُ","السَّابِعُ"], correct:"الأَوَّلُ"},
+    {question: "Apa bahasa Arab dari 'Second'?", options:["الثَّانِي","التَّاسِعُ","الخَامِسُ"], correct:"الثَّانِي"},
+    {question: "Apa bahasa Arab dari 'Third'?", options:["الرَّابِعُ","الثَّالِثُ","العَاشِرُ"], correct:"الثَّالِثُ"},
+    {question: "Apa bahasa Arab dari 'Fourth'?", options:["الخَامِسُ","السَّادِسُ","الرَّابِعُ"], correct:"الرَّابِعُ"},
+    {question: "Apa bahasa Arab dari 'Fifth'?", options:["الثَّامِنُ","الخَامِسُ","الأَوَّلُ"], correct:"الخَامِسُ"},
+
+    {question: "Apa bahasa Inggris dari السَّادِسُ ؟", options:["Sixth","Seven","Eighth"], correct:"Sixth"},
+    {question: "Apa bahasa Inggris dari السَّابِعُ ؟", options:["Seventh","Third","Fourth"], correct:"Seventh"},
+    {question: "Apa bahasa Inggris dari الثَّامِنُ ؟", options:["Eighth","Tenth","Second"], correct:"Eighth"},
+    {question: "Apa bahasa Inggris dari التَّاسِعُ ؟", options:["Third","Ninth","Sixth"], correct:"Ninth"},
+    {question: "Apa bahasa Inggris dari العَاشِرُ ؟", options:["Tenth","First","Seventh"], correct:"Tenth"},
+
+    {question: "Apa bahasa Arab dari 'Sixth'?", options:["السَّادِسُ","الثَّامِنُ","الخَامِسُ"], correct:"السَّادِسُ"},
+    {question: "Apa bahasa Arab dari 'Seventh'?", options:["السَّابِعُ","الرَّابِعُ","العَاشِرُ"], correct:"السَّABِعُ"},
+    {question: "Apa bahasa Arab dari 'Eighth'?", options:["الثَّامِنُ","الأَوَّلُ","السَّابِعُ"], correct:"الثَّامِنُ"},
+    {question: "Apa bahasa Arab dari 'Ninth'?", options:["التَّاسِعُ","الثَّانِي","السَّادِسُ"], correct:"التَّاسِعُ"},
+    {question: "Apa bahasa Arab dari 'Tenth'?", options:["العَاشِرُ","الخَامِسُ","الثَّالِثُ"], correct:"العَاشِرُ"}
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    const q = questions[index];
+
+    document.getElementById("number").innerText =
+        "Soal " + (index + 1) + " dari " + questions.length;
+
+    document.getElementById("question").innerText = q.question;
+
+    // Progress bar
+    document.getElementById("progress-bar").style.width =
+        ((index + 1) / questions.length * 100) + "%";
+
+    let btns = "";
+    q.options.forEach(opt => {
+        btns += `<button onclick="checkAnswer('${opt}')">${opt}</button>`;
+    });
+    document.getElementById("options").innerHTML = btns;
+}
+
+function checkAnswer(answer) {
+    const q = questions[index];
+
+    if (answer === q.correct) {
+        score++;
+        document.getElementById("correctSound").play();
+        document.getElementById("result").innerHTML = "Benar! 😊";
+    } else {
+        document.getElementById("wrongSound").play();
+        document.getElementById("result").innerHTML =
+            "Salah! Jawaban benar: <b>" + q.correct + "</b>";
+    }
+
+    setTimeout(() => {
+        document.getElementById("result").innerHTML = "";
+        index++;
+        if (index < questions.length) {
+            loadQuestion();
+        } else {
+            finishQuiz();
+        }
+    }, 1500);
+}
+
+function finishQuiz() {
+    document.querySelector(".container").innerHTML =
+        `<h2>Quiz Selesai!</h2>
+         <h3>Skor Kamu: ${score} dari ${questions.length}</h3>
+         <h2>${
+            score === 20 ? "Hebat! Kamu Lulus Sempurna!" :
+            score >= 15 ? "Bagus Sekali! Tingkatkan Lagi!" :
+            score >= 10 ? "Lumayan! Ayo Belajar Lagi!" :
+            "Jangan menyerah! Terus berlatih ya!"
+        }</h2>`;
+}
+
+// Autoplay fix untuk HP
+document.addEventListener("click", function() {
+    document.getElementById("bgm").play();
+}, { once: true });
+
+loadQuestion();
+</script>
+
+</body>
+</html>
